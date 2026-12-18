@@ -16,13 +16,13 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 引き継がれません。
 
 旧バージョンからの移行は、v0.10.5で追加した設定ファイルの
-書き出し / 読み込みを使ってください:
+書き出し/読み込みを使ってください:
 
-1. 旧バージョン (com.overnight.asrish) で、右上の ☰ メニューから
+1. 旧バージョン(com.overnight.asrish)で、右上の☰メニューから
    「設定書き出し」をしておく
 2. 本バージョンをインストール
-3. LSPosed でモジュールを有効化し、対象アプリをスコープに入れる
-4. Asrish を開いて、☰ メニューの「設定読み込み」で、
+3. LSPosedでモジュールを有効化し、対象アプリをスコープに入れる
+4. Asrishを開いて、☰メニューの「設定読み込み」で、
    書き出しておいたファイルを選ぶ
 5. 旧バージョンをアンインストール
 6. 再起動
@@ -34,11 +34,11 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 
 ## ライセンス・出典
 - 機能セットの原典はrovo89のApp Settingsと、その
-  Apache License 2.0 フォークであるBlueCat300の
+  Apache License 2.0フォークであるBlueCat300の
   App Settings Reborn。本プロジェクトはその機能をAndroid 11
   以降向けに新規実装したもので、原典のコードは含みません
-- 依存ライブラリ: libxposed API (Apache License 2.0)をcompileOnly、
-  libxposed service(Apache License 2.0)をimplementation で使用
+- 依存ライブラリ:libxposed API(Apache License 2.0)をcompileOnly、
+  libxposed service(Apache License 2.0)をimplementationで使用
 
 ## 機能 (全部アプリ別)
 | 機能 | 選択肢 |
@@ -62,9 +62,9 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 
 ※ 縦センサーの 180° 反転は、端末の「すべての回転を許可」
 (allowAllRotations) が有効な場合のみ働きます。HyperOS3は
-デフォルト無効のため反転しませんが、HyperCeiler の
+デフォルト無効のため反転しませんが、HyperCeilerの
 「画面の回転」か、[AllowAllRotations](https://github.com/otouotouotou/AllowAllRotations) で回避できます。
-有効かどうかは機種・ROM 依存のため、Asrish 側では対応しません。
+有効かどうかは機種・ROM 依存のため、Asrish側では対応しません。
 
 いずれもAndroidの公開APIの範囲で実装しています。OSの内部実装を
 フックしていないため、OSのバージョンアップで壊れにくい設計です。
@@ -72,20 +72,20 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 ## 動作環境
 - Android 11 以降
 - LSPosed (Modern Xposed API 102対応のもの)
-- 作者環境では Xiaomi 17 Ultra HyperOS3(Android 16) 、Oneplus 7 OOS11(Android11)で動作を確認済み (HyperOS 3 では縦センサーは機能しませんが、[AllowAllRotations](https://github.com/otouotouotou/AllowAllRotations) で回避できます)
+- 作者環境では Xiaomi 17 Ultra HyperOS3(Android 16) 、Oneplus 7 OOS11(Android11)で動作を確認済み (HyperOS 3では縦センサーは機能しませんが、[AllowAllRotations](https://github.com/otouotouotou/AllowAllRotations) で回避できます)
 
 ## 使い方
 1. ReleaseからAPKをインストール
 2. LSPosedでモジュールを有効化し、設定したいアプリをスコープに
    入れる (端末を再起動)
-3. Asrish を開き、アプリ一覧から対象アプリを選んで設定し、適用を押す
+3. Asrishを開き、アプリ一覧から対象アプリを選んで設定し、適用を押す
 4. 適用した設定は対象アプリの次回起動 (画面の再表示) から反映される
 
 ## うまく動かないとき
 アプリによっては、フォントやロケールなどをアプリ側が独自に処理
-していて、Asrish の設定が効かない場合があります。切り分けには
+していて、Asrishの設定が効かない場合があります。切り分けには
 動作確認用の [ModuleTestTarget](https://github.com/otouotouotou/ModuleTestTarget)
-が使えます。スコープに ModuleTestTarget を入れて同じ設定を
+が使えます。スコープに ModuleTestTargetを入れて同じ設定を
 試して、そちらで効けばアプリ起因、効かなければ端末・環境起因の
 可能性が高いです。
 
