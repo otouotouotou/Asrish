@@ -76,4 +76,7 @@
     <string name="toast_import_failed">Could not import (not an Asrish settings file)</string>
     <string name="group_privacy">Privacy</string>
     <string name="label_clipboard_block">Block clipboard reads</string>
+    <string name="label_recents">Recents</string>
+    <string name="opt_exclude">Exclude</string>
+    <string name="opt_show">Show</string>
 </resources>

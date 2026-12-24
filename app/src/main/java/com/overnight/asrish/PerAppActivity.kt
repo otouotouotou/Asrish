@@ -282,8 +282,17 @@ class PerAppActivity : Activity() {
         otherRows += switchRow(
             ConfigStore.FEATURE_MUTE, getString(R.string.label_mute)
         )
-        otherRows += switchRow(
-            ConfigStore.FEATURE_EXCLUDE_RECENTS, getString(R.string.label_exclude_recents)
+        // Recents (ドロップダウン: デフォルト / 除外する / 表示する)。
+        // 保存値 1 はスイッチ時代と互換、2 は強制表示 (テスト中)
+        otherRows += spinnerRow(
+            ConfigStore.FEATURE_EXCLUDE_RECENTS,
+            getString(R.string.label_recents),
+            listOf(
+                getString(R.string.opt_default),
+                getString(R.string.opt_exclude),
+                getString(R.string.opt_show)
+            ),
+            listOf(0, 1, 2)
         )
         content.addView(groupCard(getString(R.string.group_other), otherRows))
 

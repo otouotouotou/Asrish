@@ -77,4 +77,7 @@
     <string name="toast_import_failed">読み込めませんでした (Asrish の設定ファイルではないようです)</string>
     <string name="group_privacy">プライバシー</string>
     <string name="label_clipboard_block">クリップボードの読み取りをブロック</string>
+    <string name="label_recents">最近使ったアプリ</string>
+    <string name="opt_exclude">除外する</string>
+    <string name="opt_show">表示する</string>
 </resources>

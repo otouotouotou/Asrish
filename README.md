@@ -1,4 +1,4 @@
-# Asrish v0.10.10
+# Asrish v0.10.12
 
 日本語 | [English](#asrish-english)
 
@@ -54,7 +54,7 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 | 画面ON維持 | デフォルト / 強制ON / 強制OFF |
 | ロック画面の上に表示 | デフォルト / 強制ON / 強制OFF |
 | ミュート | ON / OFF (MediaPlayer / AudioTrack / SoundPool / ToneGenerator。ネイティブ再生は対象外) |
-| 最近使ったアプリから除外 | ON / OFF |
+| 最近使ったアプリ | デフォルト / 除外する / 表示する |
 | 継続通知 | デフォルト / 継続にする / 継続にしない |
 | 通知を繰り返す | デフォルト / 強制ON / 強制OFF (気づくまで音・バイブを繰り返す) |
 | 通知をミュート | ON / OFF |
@@ -96,6 +96,12 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 <img src="https://raw.githubusercontent.com/otouotouotou/Asrish/main/docs/images/settings-ja.png" width="300" alt="設定画面 (日本語)">
 <img src="https://raw.githubusercontent.com/otouotouotou/Asrish/main/docs/images/settings-en.png" width="300" alt="設定画面 (英語)">
 </p>
+
+## v0.10.12 の変更点
+- **スクリーンショット検知を無効化** (「許可する」時): Android 14+ の
+  公式検知コールバック登録を止め、撮影しても検知通知が出ないようにした
+- **最近使ったアプリに「表示する」を追加**: 除外と対になる強制表示。
+  マニフェストで除外宣言されたアプリも Recents に表示する
 
 ## v0.10.10 の変更点
 - **アプリ一覧の改善** (5ch の要望対応): 設定済みのアプリが
@@ -309,7 +315,7 @@ damage or malfunction caused by using this module.
 | Keep screen on | Default / Force on / Force off |
 | Show on lock screen | Default / Force on / Force off |
 | Mute | On / Off (MediaPlayer / AudioTrack / SoundPool / ToneGenerator; native playback is out of scope) |
-| Exclude from recents | On / Off |
+| Recents | Default / Exclude / Show |
 | Ongoing notifications | Default / Force ongoing / Prevent ongoing |
 | Insistent notifications | Default / Force on / Force off (repeats the sound / vibration until noticed) |
 | Mute notifications | On / Off |
@@ -351,6 +357,13 @@ The per-app settings screen (left: Japanese / right: English)
 <img src="https://raw.githubusercontent.com/otouotouotou/Asrish/main/docs/images/settings-ja.png" width="300" alt="Settings screen (Japanese)">
 <img src="https://raw.githubusercontent.com/otouotouotou/Asrish/main/docs/images/settings-en.png" width="300" alt="Settings screen (English)">
 </p>
+
+## Changes in v0.10.12
+- **Screen-capture detection is now blocked** (with "Allow"): the
+  Android 14+ official detection callback registration is stopped,
+  so no detection notice appears when taking a screenshot
+- **Added "Show" to Recents**: the counterpart of Exclude. Apps
+  declared excluded in their manifest are shown in Recents
 
 ## Changes in v0.10.10
 - **App list improvements** (requested on 5ch): configured apps

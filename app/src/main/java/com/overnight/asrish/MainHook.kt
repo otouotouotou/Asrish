@@ -237,6 +237,7 @@ class MainHook : XposedModule() {
                 }
 
             installWindowFlagHooks()
+            installScreenCaptureDetectionHooks()
             installAudioHooks()
             installNotificationHooks()
             installClipboardHooks()
@@ -289,11 +290,13 @@ class MainHook : XposedModule() {
      */
     private fun applyExcludeFromRecents(activity: Activity) {
         try {
-            if (getConfig(ConfigStore.FEATURE_EXCLUDE_RECENTS) != 1) return
+            val value = getConfig(ConfigStore.FEATURE_EXCLUDE_RECENTS)
+            if (value != 1 && value != 2) return
             if (activity.isFinishing) return
             val manager = activity.getSystemService(Context.ACTIVITY_SERVICE)
                 as? ActivityManager ?: return
-            manager.appTasks.forEach { it.setExcludeFromRecents(true) }
+            // 1 = 除外する、2 = 表示する (強制表示、テスト中)
+            manager.appTasks.forEach { it.setExcludeFromRecents(value == 1) }
         } catch (t: Throwable) {
             log(Log.WARN, TAG, "exclude-from-recents apply failed", t)
         }
@@ -417,6 +420,48 @@ class MainHook : XposedModule() {
                 }
         } catch (t: Throwable) {
             log(Log.WARN, TAG, "window flag hooks failed", t)
+        }
+    }
+
+    /**
+     * スクリーンショット「許可する」用: Android 14+ の公式検知 API
+     * Activity.registerScreenCaptureCallback の登録を止め、撮影を
+     * アプリへ通知させない。解除側も対で止める (未登録のまま解除を
+     * 呼ばれると例外になる恐れがあるため)。設定が「許可する」の
+     * とき以外は素通し。MediaStore 監視など別方式の検知は止まらない。
+     */
+    private fun installScreenCaptureDetectionHooks() {
+        if (Build.VERSION.SDK_INT < 34) return
+        try {
+            val register = Activity::class.java.getDeclaredMethod(
+                "registerScreenCaptureCallback",
+                java.util.concurrent.Executor::class.java,
+                Activity.ScreenCaptureCallback::class.java
+            )
+            hook(register)
+                .setId("asrish.screenCaptureRegister")
+                .setExceptionMode(ExceptionMode.PROTECTIVE)
+                .intercept { chain ->
+                    if (isScreenshotAllowed()) {
+                        log(Log.INFO, TAG, "screen capture detection registration blocked")
+                        null
+                    } else {
+                        chain.proceed()
+                    }
+                }
+
+            val unregister = Activity::class.java.getDeclaredMethod(
+                "unregisterScreenCaptureCallback",
+                Activity.ScreenCaptureCallback::class.java
+            )
+            hook(unregister)
+                .setId("asrish.screenCaptureUnregister")
+                .setExceptionMode(ExceptionMode.PROTECTIVE)
+                .intercept { chain ->
+                    if (isScreenshotAllowed()) null else chain.proceed()
+                }
+        } catch (t: Throwable) {
+            log(Log.WARN, TAG, "screen capture detection hooks failed", t)
         }
     }
 
