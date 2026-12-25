@@ -66,6 +66,8 @@ LSPosed Modules Repo への登録に向け、v0.10.7 でパッケージ名を
 「画面の回転」か、[AllowAllRotations](https://github.com/otouotouotou/AllowAllRotations) で回避できます。
 有効かどうかは機種・ROM 依存のため、Asrish 側では対応しません。
 
+注意: タブレットなどの大画面端末（sw600dp以上）では、Android 17以降で targetSdk 37 以上のアプリは、システムにより向き固定が無視される場合があります。スマホでは影響ありません。[詳しくはこちら](https://developer.android.com/blog/posts/prepare-your-app-for-the-resizability-and-orientation-changes-in-android-17)
+
 いずれもAndroidの公開APIの範囲で実装しています。OSの内部実装を
 フックしていないため、OSのバージョンアップで壊れにくい設計です。
 
@@ -322,6 +324,8 @@ damage or malfunction caused by using this module.
 | Block clipboard reads | On / Off (content the app copied itself stays readable) |
 
 * Sensor portrait rotates to 180 degrees only when the device allows all rotations (allowAllRotations). HyperOS 3 has it off by default, so it does not rotate there; you can work around it with HyperCeiler's "Screen rotation" or with [AllowAllRotations](https://github.com/otouotouotou/AllowAllRotations). Whether this is available depends on the device / ROM, and Asrish does not handle it.
+
+Note: On tablets and other large-screen devices (sw600dp or wider), apps targeting API 37 or higher may have orientation locks ignored by the system on Android 17 and later. Phones are not affected. [See the Android Developers post](https://developer.android.com/blog/posts/prepare-your-app-for-the-resizability-and-orientation-changes-in-android-17).
 
 All features are implemented using only public Android APIs. Nothing
 hooks OS internals, so the module is designed to keep working across
